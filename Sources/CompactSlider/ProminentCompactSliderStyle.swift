@@ -22,20 +22,20 @@ public struct ProminentCompactSliderStyle: CompactSliderStyle {
             .foregroundColor(
                 Color.label.opacity(configuration.isHovering || configuration.isDragging ? 1 : 0.7)
             )
-            .background(
+            .background {
                 Color.label
                     .opacity(
                         useGradientBackground && (configuration.isDragging || configuration.isHovering) ? 0 : 0.075
                     )
-            )
-            .background(
+            }
+            .background {
                 LinearGradient(
                     colors: [lowerColor, upperColor],
                     startPoint: .leading,
                     endPoint: .trailing
                 )
                 .opacity(useGradientBackground && (configuration.isDragging || configuration.isHovering) ? 0.2 : 0)
-            )
+            }
             .accentColor(
                 configuration.isRangeValues
                 ? (abs(configuration.upperProgress - threshold) > abs(configuration.lowerProgress - threshold)
